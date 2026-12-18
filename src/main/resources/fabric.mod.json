@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "sakura_visuals",
+  "version": "${version}",
+  "name": "SAKURA VISUALS",
+  "description": "Sakura-themed client visual prototype.",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["dev.sakura.visuals.SakuraVisuals"]
+  },
+  "depends": {
+    "fabricloader": ">=0.18.1",
+    "minecraft": "1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
