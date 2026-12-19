@@ -1,13 +1,19 @@
 package dev.sakura.visuals;
 
 import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 
 public class SakuraMenuScreen extends Screen {
 
     private String selected = "Главная";
+    private long openedAt;
+    private long tabChangedAt;
+
+    private static final String[] TABS = {
+        "Главная", "Прицел", "Небо",
+        "Рука", "Предметы", "Хотбар"
+    };
 
     public SakuraMenuScreen() {
         super(Component.literal("SAKURA VISUALS"));
@@ -15,99 +21,187 @@ public class SakuraMenuScreen extends Screen {
 
     @Override
     protected void init() {
-        int left = (width - 320) / 2;
-        int top = (height - 230) / 2;
+        openedAt = System.currentTimeMillis();
+        tabChangedAt = openedAt;
+    }
 
-        String[] tabs = {
-            "Главная",
-            "Прицел",
-            "Небо",
-            "Рука",
-            "Предметы",
-            "Хотбар"
-        };
+    private float smooth(float value) {
+        value = Math.max(0, Math.min(1, value));
+        return value * value * (3 - 2 * value);
+    }
 
-        for (int i = 0; i < tabs.length; i++) {
-            String tab = tabs[i];
+    private void rounded(
+        GuiGraphics g, int x, int y,
+        int w, int h, int r, int color
+    ) {
+        for (int i = 0; i < r; i++) {
+            int inset = (int) Math.ceil(
+                r - Math.sqrt(r * r - (r - i) * (r - i))
+            );
 
-            addRenderableWidget(
-                Button.builder(
-                    Component.literal(tab),
-                    button -> selected = tab
-                )
-                .bounds(left + 15, top + 45 + i * 27, 105, 22)
-                .build()
+            g.fill(
+                x + inset, y + i,
+                x + w - inset, y + i + 1, color
+            );
+
+            g.fill(
+                x + inset, y + h - i - 1,
+                x + w - inset, y + h - i, color
             );
         }
 
-        addRenderableWidget(
-            Button.builder(
-                Component.literal("ЗАКРЫТЬ"),
-                button -> minecraft.setScreen(null)
-            )
-            .bounds(left + 215, top + 190, 90, 22)
-            .build()
-        );
+        g.fill(x, y + r, x + w, y + h - r, color);
     }
 
     @Override
     public void render(
-        GuiGraphics graphics,
+        GuiGraphics g,
         int mouseX,
         int mouseY,
         float partialTick
     ) {
-        graphics.fill(
-            0, 0, width, height,
-            0x99000000
+        float open = smooth(
+            (System.currentTimeMillis() - openedAt) / 300f
         );
 
-        int left = (width - 320) / 2;
-        int top = (height - 230) / 2;
+        int panelW = 360;
+        int panelH = 250;
 
-        graphics.fill(
-            left - 2, top - 2,
-            left + 322, top + 232,
-            0xFFFF69B4
-        );
+        int left = (width - panelW) / 2;
+        int top = (height - panelH) / 2;
 
-        graphics.fill(
-            left, top,
-            left + 320, top + 230,
-            0xFF17131D
-        );
+        g.fill(0, 0, width, height,
+            ((int)(150 * open) << 24));
 
-        graphics.fill(
-            left, top,
-            left + 320, top + 35,
-            0xFF30202F
-        );
+        int scaleOffset = (int)(12 * (1 - open));
+        top += scaleOffset;
 
-        graphics.drawCenteredString(
-            font,
-            "SAKURA VISUALS",
-            width / 2,
-            top + 12,
+        rounded(g, left - 2, top - 2,
+            panelW + 4, panelH + 4, 17,
+            0xFFFF69B4);
+
+        rounded(g, left, top,
+            panelW, panelH, 16,
+            0xFF17131D);
+
+        rounded(g, left + 8, top + 8,
+            panelW - 16, 36, 11,
+            0xFF30202F);
+
+        g.drawCenteredString(
+            font, "SAKURA VISUALS",
+            width / 2, top + 21,
             0xFFFF80B9
         );
 
-        graphics.drawString(
-            font,
-            selected,
-            left + 145,
-            top + 60,
+        int tabX = left + 14;
+        int tabY = top + 56;
+
+        for (int i = 0; i < TABS.length; i++) {
+            int y = tabY + i * 29;
+
+            boolean hovered =
+                mouseX >= tabX && mouseX <= tabX + 112
+                && mouseY >= y && mouseY <= y + 24;
+
+            boolean active = selected.equals(TABS[i]);
+
+            int color = active
+                ? 0xFF8F356B
+                : hovered
+                    ? 0xFF493044
+                    : 0xFF29232F;
+
+            rounded(g, tabX, y, 112, 24, 8, color);
+
+            if (active) {
+                rounded(g, tabX, y + 4, 3, 16, 2,
+                    0xFFFF80B9);
+            }
+
+            g.drawString(
+                font, TABS[i],
+                tabX + 12, y + 8,
+                active || hovered
+                    ? 0xFFFFB5D8
+                    : 0xFFD8CCD8
+            );
+        }
+
+        g.drawString(
+            font, selected,
+            left + 148, top + 70,
             0xFFFF80B9
         );
 
-        graphics.drawString(
+        float fade = smooth(
+            (System.currentTimeMillis() - tabChangedAt) / 220f
+        );
+
+        int textColor = ((int)(255 * fade) << 24) | 0xFFFFFF;
+
+        g.drawString(
             font,
-            "Добро пожаловать!",
-            left + 145,
-            top + 90,
+            selected.equals("Главная")
+                ? "Добро пожаловать!"
+                : "Раздел: " + selected,
+            left + 148, top + 100,
+            textColor
+        );
+
+        int closeX = left + panelW - 104;
+        int closeY = top + panelH - 37;
+
+        boolean closeHover =
+            mouseX >= closeX && mouseX <= closeX + 88
+            && mouseY >= closeY && mouseY <= closeY + 25;
+
+        rounded(g, closeX, closeY, 88, 25, 9,closeHover ? 0xFFB83C83 : 0xFF493044);
+
+        g.drawCenteredString(
+            font, "ЗАКРЫТЬ",
+            closeX + 44, closeY + 9,
             0xFFFFFFFF
         );
+    }
 
-        super.render(graphics, mouseX, mouseY, partialTick);
+    @Override
+    public boolean mouseClicked(
+        double mouseX,
+        double mouseY,
+        int button
+    ) {
+        if (button != 0) return false;
+
+        int panelW = 360;
+        int panelH = 250;
+        int left = (width - panelW) / 2;
+        int top = (height - panelH) / 2;
+
+        int tabX = left + 14;
+        int tabY = top + 56;
+
+        for (int i = 0; i < TABS.length; i++) {
+            int y = tabY + i * 29;
+
+            if (mouseX >= tabX && mouseX <= tabX + 112
+                && mouseY >= y && mouseY <= y + 24) {
+                selected = TABS[i];
+                tabChangedAt = System.currentTimeMillis();
+                return true;
+            }
+        }
+
+        int closeX = left + panelW - 104;
+        int closeY = top + panelH - 37;
+
+        if (mouseX >= closeX && mouseX <= closeX + 88
+            && mouseY >= closeY && mouseY <= closeY + 25) {
+            minecraft.setScreen(null);
+            return true;
+        }
+
+        return true;
     }
 
     @Override
