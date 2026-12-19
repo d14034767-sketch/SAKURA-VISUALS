@@ -5,7 +5,6 @@ import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
 import net.minecraft.client.KeyMapping;
-import net.minecraft.client.Minecraft;
 import net.minecraft.resources.Identifier;
 
 public class SakuraVisuals implements ClientModInitializer {
@@ -14,6 +13,8 @@ public class SakuraVisuals implements ClientModInitializer {
 
     @Override
     public void onInitializeClient() {
+
+        SakuraCrosshair.register();
 
         KeyMapping.Category category =
             KeyMapping.Category.register(
