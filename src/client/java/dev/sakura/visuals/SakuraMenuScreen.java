@@ -91,59 +91,80 @@ public class SakuraMenuScreen extends Screen {
             alpha(0xFFFFB5D8, animation));
     }
 
-    private void drawSettings(
-        GuiGraphics g, int left, int top
-    ) {
-        float elapsed =
-            (System.currentTimeMillis() - tabChangedAt) / 400f;
+    private void drawSettings(GuiGraphics g, int left, int top) {
+    float elapsed =
+        (System.currentTimeMillis() - tabChangedAt) / 400f;
 
-        float animation = smooth(elapsed);
+    float animation = smooth(elapsed);
 
-        int x = left + 146;
-        int y = top + 105;
-        int w = 198;
+    int x = left + 146;
+    int y = top + 105;
+    int w = 198;
 
-        g.drawString(
-            font, selected.toUpperCase(),
-            x, top + 69,
-            0xFFFFA8D0
-        );
+    g.drawString(font, selected.toUpperCase(),
+        x, top + 69, 0xFFFFA8D0);
 
-        g.drawString(
-            font, "VISUAL CONFIGURATION",
-            x, top + 84,
-            0xFF887C8B
-        );
+    g.drawString(font, "VISUAL CONFIGURATION",
+        x, top + 84, 0xFF887C8B);
 
-        if (selected.equals("Главная")) {
-            drawCard(g, x, y, w,
-                "Sakura Visuals",
-                "Visual client interface", animation);
+    if (selected.equals("Прицел")) {
+        drawOption(g, x, y, w, "Прицел",
+            SakuraConfig.crosshairEnabled ? "ВКЛ" : "ВЫКЛ",
+            animation);
 
-            drawCard(g, x, y + 51, w,
-                "Appearance",
-                "Black / Pink theme", animation);
-        } else {
-            drawCard(g, x, y, w,
-                "Enable " + selected,
-                "Visual option", animation);
+        drawOption(g, x, y + 27, w, "Режим",
+            SakuraConfig.crosshairMode,
+            animation);
 
-            drawCard(g, x, y + 51, w,
-                "Appearance",
-                "Customize visual style", animation);
-        }
+        drawOption(g, x, y + 54, w, "Размер",
+            String.valueOf(SakuraConfig.crosshairSize),
+            animation);
 
-        int lineY = top + 218;
-        rounded(g, x, lineY, w, 1, 0,
-            alpha(0xFF493044, animation));
+        drawOption(g, x, y + 81, w, "Толщина",
+            String.valueOf(SakuraConfig.crosshairThickness),
+            animation);
+    } else if (selected.equals("Главная")) {
+        drawCard(g, x, y, w,
+            "Sakura Visuals",
+            "Visual client interface", animation);
 
-        g.drawString(
-            font, "SAKURA  /  VISUALS",
-            x, lineY + 8,
-            alpha(0xFF887C8B, animation)
-        );
+        drawCard(g, x, y + 51, w,
+            "Appearance",
+            "Black / Pink theme", animation);
+    } else {
+        drawCard(g, x, y, w,
+            "Enable " + selected,
+            "Visual option", animation);
+
+        drawCard(g, x, y + 51, w,
+            "Appearance",
+            "Customize visual style", animation);
     }
 
+    int lineY = top + 218;
+    rounded(g, x, lineY, w, 1, 0,
+        alpha(0xFF493044, animation));
+
+    g.drawString(font, "SAKURA / VISUALS",
+        x, lineY + 8,
+        alpha(0xFF887C8B, animation));
+}
+
+private void drawOption(
+    GuiGraphics g, int x, int y, int w,
+    String label, String value, float animation
+) {
+    rounded(g, x, y, w, 24, 6,
+        alpha(0xFF211B27, animation));
+
+    g.drawString(font, label, x + 8, y + 8,
+        alpha(0xFFF4EAF2, animation));
+
+    int valueX = x + w - 8 - font.width(value);
+
+    g.drawString(font, value, valueX, y + 8,
+        alpha(0xFFFFA8D0, animation));
+}
     @Override
     public void render(
         GuiGraphics g,
