@@ -167,7 +167,7 @@ public class SakuraMenuScreen extends Screen {
 
     @Override
 public boolean mouseClicked(
-    net.minecraft.client.gui.MouseButtonEvent click,
+    net.minecraft.client.input.MouseButtonEvent click,
     boolean doubled
 ) {
     if (click.button() != 0) return false;
