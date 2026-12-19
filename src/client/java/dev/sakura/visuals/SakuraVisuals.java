@@ -1,41 +1,70 @@
-package dev.sakura.visuals;
+.bounds(left + 220, top + 195, 85, 22)
+                            .build()
+            );
+        }
 
-import net.fabricmc.api.ClientModInitializer;
-import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
-import net.fabricmc.fabric.api.client.rendering.v1.hud.VanillaHudElements;
-import net.minecraft.client.DeltaTracker;
-import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.resources.Identifier;
+        @Override
+        public void renderBackground(
+                GuiGraphics graphics, int mouseX,
+                int mouseY, float partialTick) {
+            this.applyBlur(graphics);
+            graphics.fill(0, 0, this.width, this.height, 0x55000000);
+        }
 
-public final class SakuraVisuals implements ClientModInitializer {
-    public static final String MOD_ID = "sakura_visuals";
+        @Override
+        public void render(
+                GuiGraphics graphics, int mouseX,
+                int mouseY, float partialTick) {
 
-    @Override
-    public void onInitializeClient() {
-        HudElementRegistry.attachElementBefore(
-            VanillaHudElements.CHAT,
-            Identifier.fromNamespaceAndPath(MOD_ID, "sakura_crosshair"),
-            SakuraVisuals::renderCrosshair
-        );
-    }
+            this.renderBackground(graphics, mouseX, mouseY, partialTick);
 
-    private static void renderCrosshair(GuiGraphics graphics, DeltaTracker tickCounter) {
-        int centerX = graphics.guiWidth() / 2;
-        int centerY = graphics.guiHeight() / 2;
+            int left = (this.width - 320) / 2;
+            int top = (this.height - 230) / 2;
 
-        // Sakura pink crosshair: four short arms with a small center gap.
-        int color = 0xFFFF69B4;
-        int arm = 5;
-        int gap = 3;
-        int thickness = 2;
+            // Основная панель
+            graphics.fill(left - 2, top - 2,
+                    left + 322, top + 232, 0xFFFF69B4);
+            graphics.fill(left, top,
+                    left + 320, top + 230, 0xFF17131D);
 
-        graphics.fill(centerX - thickness / 2, centerY - gap - arm,
-                      centerX + (thickness + 1) / 2, centerY - gap, color);
-        graphics.fill(centerX - thickness / 2, centerY + gap,
-                      centerX + (thickness + 1) / 2, centerY + gap + arm, color);
-        graphics.fill(centerX - gap - arm, centerY - thickness / 2,
-                      centerX - gap, centerY + (thickness + 1) / 2, color);
-        graphics.fill(centerX + gap, centerY - thickness / 2,
-                      centerX + gap + arm, centerY + (thickness + 1) / 2, color);
+            // Верхняя полоса
+            graphics.fill(left, top,
+                    left + 320, top + 35, 0xFF30202F);
+
+            graphics.drawCenteredString(
+                    this.font, "SAKURA VISUALS",
+                    this.width / 2, top + 12, 0xFFFF80B9
+            );
+
+            graphics.drawString(
+                    this.font, selectedSection,
+                    left + 140, top + 57, 0xFFFF80B9
+            );
+
+            graphics.fill(left + 135, top + 77,
+                    left + 300, top + 78, 0xFFFF69B4);
+
+            graphics.drawString(
+                    this.font, "Раздел выбран:",
+                    left + 140, top + 95, 0xFFFFFFFF
+            );
+
+            graphics.drawString(
+                    this.font, selectedSection,
+                    left + 140, top + 110, 0xFFFFB5D6
+            );
+
+            graphics.drawString(
+                    this.font, "Настройки добавим поэтапно.",
+                    left + 140, top + 145, 0xFFAAAAAA
+            );
+
+            super.render(graphics, mouseX, mouseY, partialTick);
+        }
+
+        @Override
+        public boolean shouldPause() {
+            return false;
+        }
     }
 }
