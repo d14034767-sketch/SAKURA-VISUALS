@@ -73,8 +73,11 @@ public class SakuraMenuScreen extends Screen {
         g.fill(0, 0, width, height,
             ((int)(150 * open) << 24));
 
-        int scaleOffset = (int)(12 * (1 - open));
-        top += scaleOffset;
+        g.pose().pushPose();
+g.pose().translate(width / 2.0, height / 2.0, 0);
+float scale = 0.88f + 0.12f * open;
+g.pose().scale(scale, scale, 1.0f);
+g.pose().translate(-width / 2.0, -height / 2.0, 0);
 
         rounded(g, left - 2, top - 2,
             panelW + 4, panelH + 4, 17,
@@ -163,6 +166,7 @@ public class SakuraMenuScreen extends Screen {
             closeX + 44, closeY + 9,
             0xFFFFFFFF
         );
+    g.pose().popPose();
     }
 
     @Override
