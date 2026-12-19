@@ -310,7 +310,52 @@ private void drawOption(
                 return true;
             }
         }
+if (selected.equals("Прицел")) {
+            int optionX = left + 146;
+            int optionY = top + 105;
 
+            if (mouseX >= optionX && mouseX <= optionX + 198) {
+
+                // Enable / Disable
+                if (mouseY >= optionY && mouseY < optionY + 24) {
+                    SakuraConfig.crosshairEnabled =
+                        !SakuraConfig.crosshairEnabled;
+                    return true;
+                }
+
+                // Crosshair mode
+                if (mouseY >= optionY + 27
+                    && mouseY < optionY + 51) {
+
+                    if (SakuraConfig.crosshairMode.equals("CROSS")) {
+                        SakuraConfig.crosshairMode = "DOT";
+                    } else if (SakuraConfig.crosshairMode.equals("DOT")) {
+                        SakuraConfig.crosshairMode = "OFF";
+                    } else {
+                        SakuraConfig.crosshairMode = "CROSS";
+                    }
+                    return true;
+                }
+
+                // Size
+                if (mouseY >= optionY + 54
+                    && mouseY < optionY + 78) {
+                    SakuraConfig.crosshairSize =
+                        SakuraConfig.crosshairSize >= 20
+                            ? 1 : SakuraConfig.crosshairSize + 1;
+                    return true;
+                }
+
+                // Thickness
+                if (mouseY >= optionY + 81
+                    && mouseY < optionY + 105) {
+                    SakuraConfig.crosshairThickness =
+                        SakuraConfig.crosshairThickness >= 8
+                            ? 1 : SakuraConfig.crosshairThickness + 1;
+                    return true;
+                }
+            }
+        }
         int closeX = left + panelW - 104;
         int closeY = top + panelH - 37;
 
