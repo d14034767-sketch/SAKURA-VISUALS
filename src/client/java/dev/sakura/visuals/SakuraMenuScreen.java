@@ -30,6 +30,11 @@ public class SakuraMenuScreen extends Screen {
         return value * value * (3 - 2 * value);
     }
 
+    private int alpha(int color, float amount) {
+        int a = (int)(((color >>> 24) & 255) * amount);
+        return (a << 24) | (color & 0x00FFFFFF);
+    }
+
     private void rounded(
         GuiGraphics g, int x, int y,
         int w, int h, int r, int color
@@ -53,6 +58,92 @@ public class SakuraMenuScreen extends Screen {
         g.fill(x, y + r, x + w, y + h - r, color);
     }
 
+    private void drawCard(
+        GuiGraphics g,
+        int x, int y, int w,
+        String title, String subtitle,
+        float animation
+    ) {
+        int offset = (int)(18 * (1 - animation));
+        int drawY = y + offset;
+
+        rounded(g, x, drawY, w, 42, 8,
+            alpha(0xFF211B27, animation));
+
+        g.drawString(
+            font, title,
+            x + 10, drawY + 9,
+            alpha(0xFFF4EAF2, animation)
+        );
+
+        g.drawString(
+            font, subtitle,
+            x + 10, drawY + 24,
+            alpha(0xFFAA9BAA, animation)
+        );
+
+        rounded(g, x + w - 25, drawY + 13,
+            14, 14, 6,
+            alpha(0xFF8F356B, animation));
+
+        rounded(g, x + w - 21, drawY + 17,
+            6, 6, 3,
+            alpha(0xFFFFB5D8, animation));
+    }
+
+    private void drawSettings(
+        GuiGraphics g, int left, int top
+    ) {
+        float elapsed =
+            (System.currentTimeMillis() - tabChangedAt) / 400f;
+
+        float animation = smooth(elapsed);
+
+        int x = left + 146;
+        int y = top + 105;
+        int w = 198;
+
+        g.drawString(
+            font, selected.toUpperCase(),
+            x, top + 69,
+            0xFFFFA8D0
+        );
+
+        g.drawString(
+            font, "VISUAL CONFIGURATION",
+            x, top + 84,
+            0xFF887C8B
+        );
+
+        if (selected.equals("Главная")) {
+            drawCard(g, x, y, w,
+                "Sakura Visuals",
+                "Visual client interface", animation);
+
+            drawCard(g, x, y + 51, w,
+                "Appearance",
+                "Black / Pink theme", animation);
+        } else {
+            drawCard(g, x, y, w,
+                "Enable " + selected,
+                "Visual option", animation);
+
+            drawCard(g, x, y + 51, w,
+                "Appearance",
+                "Customize visual style", animation);
+        }
+
+        int lineY = top + 218;
+        rounded(g, x, lineY, w, 1, 0,
+            alpha(0xFF493044, animation));
+
+        g.drawString(
+            font, "SAKURA  /  VISUALS",
+            x, lineY + 8,
+            alpha(0xFF887C8B, animation)
+        );
+    }
+
     @Override
     public void render(
         GuiGraphics g,
@@ -67,35 +158,52 @@ public class SakuraMenuScreen extends Screen {
         int panelW = 360;
         int panelH = 250;
 
-        int left = (width - panelW) / 2;
+        int left =(width - panelW) / 2;
         int top = (height - panelH) / 2;
 
         g.fill(0, 0, width, height,
             ((int)(150 * open) << 24));
 
         g.pose().pushMatrix();
-g.pose().translate(width / 2.0f, height / 2.0f);
-float scale = 0.88f + 0.12f * open;
-g.pose().scale(scale, scale);
-g.pose().translate(-width / 2.0f, -height / 2.0f);
+
+        g.pose().translate(
+            width / 2.0f, height / 2.0f
+        );
+
+        float scale = 0.88f + 0.12f * open;
+        g.pose().scale(scale, scale);
+
+        g.pose().translate(
+            -width / 2.0f, -height / 2.0f
+        );
+
+        // Black outer border
+        rounded(g, left - 4, top - 4,
+            panelW + 8, panelH + 8, 19,
+            0xFF050505);
+
+        // Pink accent border
         rounded(g, left - 2, top - 2,
             panelW + 4, panelH + 4, 17,
             0xFFFF69B4);
 
+        // Main panel
         rounded(g, left, top,
-            panelW, panelH, 16,
-            0xFF17131D);
+            panelW, panelH, 15,
+            0xFF151219);
 
+        // Header
         rounded(g, left + 8, top + 8,
-            panelW - 16, 36, 11,
-            0xFF30202F);
+            panelW - 16, 36, 10,
+            0xFF211B27);
 
         g.drawCenteredString(
             font, "SAKURA VISUALS",
             width / 2, top + 21,
-            0xFFFF80B9
+            0xFFFFB5D8
         );
 
+        // Sidebar
         int tabX = left + 14;
         int tabY = top + 56;
 
@@ -109,12 +217,12 @@ g.pose().translate(-width / 2.0f, -height / 2.0f);
             boolean active = selected.equals(TABS[i]);
 
             int color = active
-                ? 0xFF8F356B
+                ? 0xFF63304E
                 : hovered
-                    ? 0xFF493044
-                    : 0xFF29232F;
+                    ? 0xFF382A38
+                    : 0xFF211D26;
 
-            rounded(g, tabX, y, 112, 24, 8, color);
+            rounded(g, tabX, y, 112, 24, 7, color);
 
             if (active) {
                 rounded(g, tabX, y + 4, 3, 16, 2,
@@ -126,31 +234,14 @@ g.pose().translate(-width / 2.0f, -height / 2.0f);
                 tabX + 12, y + 8,
                 active || hovered
                     ? 0xFFFFB5D8
-                    : 0xFFD8CCD8
+                    : 0xFFBDB2BF
             );
         }
 
-        g.drawString(
-            font, selected,
-            left + 148, top + 70,
-            0xFFFF80B9
-        );
+        // Settings content
+        drawSettings(g, left, top);
 
-        float fade = smooth(
-            (System.currentTimeMillis() - tabChangedAt) / 220f
-        );
-
-        int textColor = ((int)(255 * fade) << 24) | 0xFFFFFF;
-
-        g.drawString(
-            font,
-            selected.equals("Главная")
-                ? "Добро пожаловать!"
-                : "Раздел: " + selected,
-            left + 148, top + 100,
-            textColor
-        );
-
+        // Close button
         int closeX = left + panelW - 104;
         int closeY = top + panelH - 37;
 
@@ -158,54 +249,61 @@ g.pose().translate(-width / 2.0f, -height / 2.0f);
             mouseX >= closeX && mouseX <= closeX + 88
             && mouseY >= closeY && mouseY <= closeY + 25;
 
-        rounded(g, closeX, closeY, 88, 25, 9,closeHover ? 0xFFB83C83 : 0xFF493044);
+        rounded(g, closeX, closeY, 88, 25, 8,
+            closeHover ? 0xFF8F356B : 0xFF29232F);
 
         g.drawCenteredString(
             font, "ЗАКРЫТЬ",
             closeX + 44, closeY + 9,
             0xFFFFFFFF
         );
-    g.pose().popMatrix();
+
+        g.pose().popMatrix();
     }
 
     @Override
-public boolean mouseClicked(
-    net.minecraft.client.input.MouseButtonEvent click,
-    boolean doubled
-) {
-    if (click.button() != 0) return false;
+    public boolean mouseClicked(
+        net.minecraft.client.input.MouseButtonEvent click,
+        boolean doubled
+    ) {
+        if (click.button() != 0) return false;
 
-    double mouseX = click.x();
-    double mouseY = click.y();
+        double mouseX = click.x();
+        double mouseY = click.y();
 
-    int panelW = 360;
-    int panelH = 250;
-    int left = (width - panelW) / 2;
-    int top = (height - panelH) / 2;
+        int panelW = 360;
+        int panelH = 250;
+        int left = (width - panelW) / 2;
+        int top = (height - panelH) / 2;
 
-    int tabX = left + 14;
-    int tabY = top + 56;
+        int tabX = left + 14;
+        int tabY = top + 56;
 
-    for (int i = 0; i < TABS.length; i++) {
-        int y = tabY + i * 29;
+        for (int i = 0; i < TABS.length; i++) {
+            int y = tabY + i * 29;
 
-        if (mouseX >= tabX && mouseX <= tabX + 112
-            && mouseY >= y && mouseY <= y + 24) {
-            selected = TABS[i];
-            tabChangedAt = System.currentTimeMillis();
+            if (mouseX >= tabX && mouseX <= tabX + 112
+                && mouseY >= y && mouseY <= y + 24) {
+                selected = TABS[i];
+                tabChangedAt = System.currentTimeMillis();
+                return true;
+            }
+        }
+
+        int closeX = left + panelW - 104;
+        int closeY = top + panelH - 37;
+
+        if (mouseX >= closeX && mouseX <= closeX + 88
+            && mouseY >= closeY && mouseY <= closeY + 25) {
+            minecraft.setScreen(null);
             return true;
         }
-    }
 
-    int closeX = left + panelW - 104;
-    int closeY = top + panelH - 37;
-
-    if (mouseX >= closeX && mouseX <= closeX + 88
-        && mouseY >= closeY && mouseY <= closeY + 25) {
-        minecraft.setScreen(null);
         return true;
     }
 
-    return true;
+    @Override
+    public boolean isPauseScreen() {
+        return false;
     }
 }
