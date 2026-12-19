@@ -166,46 +166,42 @@ public class SakuraMenuScreen extends Screen {
     }
 
     @Override
-    public boolean mouseClicked(
-        double mouseX,
-        double mouseY,
-        int button
-    ) {
-        if (button != 0) return false;
+public boolean mouseClicked(
+    net.minecraft.client.gui.MouseButtonEvent click,
+    boolean doubled
+) {
+    if (click.button() != 0) return false;
 
-        int panelW = 360;
-        int panelH = 250;
-        int left = (width - panelW) / 2;
-        int top = (height - panelH) / 2;
+    double mouseX = click.x();
+    double mouseY = click.y();
 
-        int tabX = left + 14;
-        int tabY = top + 56;
+    int panelW = 360;
+    int panelH = 250;
+    int left = (width - panelW) / 2;
+    int top = (height - panelH) / 2;
 
-        for (int i = 0; i < TABS.length; i++) {
-            int y = tabY + i * 29;
+    int tabX = left + 14;
+    int tabY = top + 56;
 
-            if (mouseX >= tabX && mouseX <= tabX + 112
-                && mouseY >= y && mouseY <= y + 24) {
-                selected = TABS[i];
-                tabChangedAt = System.currentTimeMillis();
-                return true;
-            }
-        }
+    for (int i = 0; i < TABS.length; i++) {
+        int y = tabY + i * 29;
 
-        int closeX = left + panelW - 104;
-        int closeY = top + panelH - 37;
-
-        if (mouseX >= closeX && mouseX <= closeX + 88
-            && mouseY >= closeY && mouseY <= closeY + 25) {
-            minecraft.setScreen(null);
+        if (mouseX >= tabX && mouseX <= tabX + 112
+            && mouseY >= y && mouseY <= y + 24) {
+            selected = TABS[i];
+            tabChangedAt = System.currentTimeMillis();
             return true;
         }
+    }
 
+    int closeX = left + panelW - 104;
+    int closeY = top + panelH - 37;
+
+    if (mouseX >= closeX && mouseX <= closeX + 88
+        && mouseY >= closeY && mouseY <= closeY + 25) {
+        minecraft.setScreen(null);
         return true;
     }
 
-    @Override
-    public boolean isPauseScreen() {
-        return false;
-    }
+    return true;
 }
