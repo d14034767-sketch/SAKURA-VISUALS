@@ -18,7 +18,14 @@ import net.minecraft.client.renderer.SubmitNodeCollector;
 @Mixin(ItemInHandRenderer.class)
 public abstract class ItemInHandRendererMixin {
 
-    @Inject(method = "renderArmWithItem", at = @At("HEAD"))
+    @Inject(
+        method = "renderArmWithItem",
+        at = @At(
+            value = "INVOKE",
+            target = "Lcom/mojang/blaze3d/vertex/PoseStack;pushPose()V",
+            shift = At.Shift.AFTER
+        )
+    )
     private void sakura$scaleHand(
         AbstractClientPlayer player,
         float partialTick,
@@ -32,8 +39,6 @@ public abstract class ItemInHandRendererMixin {
         int packedLight,
         CallbackInfo ci
     ) {
-        poseStack.pushPose();
-
         if (!SakuraHandConfig.enabled) return;
 
         float scale = hand == InteractionHand.MAIN_HAND
@@ -41,22 +46,5 @@ public abstract class ItemInHandRendererMixin {
             : SakuraHands.smoothOffScale;
 
         poseStack.scale(scale, scale, scale);
-    }
-
-    @Inject(method = "renderArmWithItem", at = @At("RETURN"))
-    private void sakura$restoreHand(
-        AbstractClientPlayer player,
-        float partialTick,
-        float pitch,
-        InteractionHand hand,
-        float swingProgress,
-        ItemStack item,
-        float equipProgress,
-        PoseStack poseStack,
-        SubmitNodeCollector collector,
-        int packedLight,
-        CallbackInfo ci
-    ) {
-        poseStack.popPose();
     }
 }
