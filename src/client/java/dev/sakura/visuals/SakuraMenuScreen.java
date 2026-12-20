@@ -198,10 +198,7 @@ private void drawOption(
             -width / 2.0f, -height / 2.0f
         );
 
-        // Black outer border
-        rounded(g, left - 4, top - 4,
-            panelW + 8, panelH + 8, 19,
-            0xFF050505);
+       
 
         
         // Main panel
