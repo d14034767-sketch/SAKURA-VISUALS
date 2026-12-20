@@ -203,11 +203,7 @@ private void drawOption(
             panelW + 8, panelH + 8, 19,
             0xFF050505);
 
-        // Pink accent border
-        rounded(g, left - 2, top - 2,
-            panelW + 4, panelH + 4, 17,
-            0xFFFF69B4);
-
+        
         // Main panel
         rounded(g, left, top,
             panelW, panelH, 15,
