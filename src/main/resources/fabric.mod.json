@@ -8,6 +8,12 @@
   "entrypoints": {
     "client": ["dev.sakura.visuals.SakuraVisuals"]
   },
+  "mixins": [
+    {
+      "config": "sakura_visuals.client.mixins.json",
+      "environment": "client"
+    }
+  ],
   "depends": {
     "fabricloader": ">=0.18.1",
     "minecraft": "1.21.11",
