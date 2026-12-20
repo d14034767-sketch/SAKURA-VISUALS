@@ -406,28 +406,29 @@ public class SakuraMenuScreen extends Screen {
     }
 
     @Override
-    public boolean mouseDragged(
-        double mouseX, double mouseY,
-        int button, double dragX, double dragY
-    ) {
-        if (button != 0) return false;int left = (width - 360) / 2;
-        int sliderX = left + 151;
-        int sliderW = 188;
+public boolean mouseDragged(
+    net.minecraft.client.input.MouseButtonEvent click,
+    double dragX,
+    double dragY
+) {
+    if (click.button() != 0) return false;
 
-        if (draggingMain) {
-            updateHandSlider(mouseX, sliderX, sliderW, true);
-            return true;
-        }
+    int left = (width - 360) / 2;
+    int sliderX = left + 151;
+    int sliderW = 188;
 
-        if (draggingOff) {
-            updateHandSlider(mouseX, sliderX, sliderW, false);
-            return true;
-        }
-
-        return super.mouseDragged(
-            mouseX, mouseY, button, dragX, dragY
-        );
+    if (draggingMain) {
+        updateHandSlider(click.x(), sliderX, sliderW, true);
+        return true;
     }
+
+    if (draggingOff) {
+        updateHandSlider(click.x(), sliderX, sliderW, false);
+        return true;
+    }
+
+    return super.mouseDragged(click, dragX, dragY);
+}
 
     @Override
     public boolean isPauseScreen() {
