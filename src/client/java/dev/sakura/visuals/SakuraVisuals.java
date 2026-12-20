@@ -33,6 +33,8 @@ public class SakuraVisuals implements ClientModInitializer {
         );
 
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
+            SakuraHands.tick();
+
             while (openMenu.consumeClick()) {
                 if (client.player != null && client.screen == null) {
                     client.setScreen(new SakuraMenuScreen());
