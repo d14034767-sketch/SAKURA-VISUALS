@@ -130,7 +130,17 @@ public class SakuraMenuScreen extends Screen {
             barY - 4, 9, 13, 4,
             alpha(0xFFFFB5D8, animation));
     }
-
+private String getCrosshairColorName() {
+    return switch (SakuraConfig.crosshairColor) {
+        case 0xFFFF80B9 -> "РОЗОВЫЙ";
+        case 0xFFA855F7 -> "ФИОЛЕТОВЫЙ";
+        case 0xFF38BDF8 -> "ГОЛУБОЙ";
+        case 0xFF4ADE80 -> "ЗЕЛЁНЫЙ";
+        case 0xFFEF4444 -> "КРАСНЫЙ";
+        case 0xFFFFFFFF -> "БЕЛЫЙ";
+        default -> "НЕИЗВЕСТНЫЙ";
+    };
+}
     private void drawSettings(GuiGraphics g, int left, int top) {
         float elapsed =
             (System.currentTimeMillis() - tabChangedAt) / 400f;
@@ -160,7 +170,8 @@ public class SakuraMenuScreen extends Screen {
             drawOption(g, x, y + 81, w, "Толщина",
                 String.valueOf(SakuraConfig.crosshairThickness),
                 animation);
-
+drawOption(g, x, y + 108, w, "Цвет",
+    getCrosshairColorName(), animation);
         } else if (selected.equals("Главная")) {
             drawCard(g, x, y, w,
                 "Sakura Visuals",
@@ -180,7 +191,7 @@ public class SakuraMenuScreen extends Screen {
                 "Customize visual style", animation);
         }
 
-        int lineY = top + 218;
+        int lineY = top + 248;
 
         rounded(g, x, lineY, w, 1, 0,
             alpha(0xFF493044, animation));
@@ -202,7 +213,7 @@ public class SakuraMenuScreen extends Screen {
         );
 
         int panelW = 360;
-        int panelH = 250;
+        int panelH = 280;
 
         int left = (width - panelW) / 2;
         int top = (height - panelH) / 2;
@@ -287,7 +298,7 @@ public class SakuraMenuScreen extends Screen {
         double mouseY = click.y();
 
         int panelW = 360;
-        int panelH = 250;
+        int panelH = 280;
         int left = (width - panelW) / 2;
         int top = (height - panelH) / 2;
 
@@ -345,6 +356,27 @@ public class SakuraMenuScreen extends Screen {
                             ? 1 : SakuraConfig.crosshairThickness + 1;
                     return true;
                 }
+                if (mouseY >= optionY + 108
+    && mouseY < optionY + 132) {
+
+    int color = SakuraConfig.crosshairColor;
+
+    if (color == 0xFFFF80B9) {
+        SakuraConfig.crosshairColor = 0xFFA855F7;
+    } else if (color == 0xFFA855F7) {
+        SakuraConfig.crosshairColor = 0xFF38BDF8;
+    } else if (color == 0xFF38BDF8) {
+        SakuraConfig.crosshairColor = 0xFF4ADE80;
+    } else if (color == 0xFF4ADE80) {
+        SakuraConfig.crosshairColor = 0xFFEF4444;
+    } else if (color == 0xFFEF4444) {
+        SakuraConfig.crosshairColor = 0xFFFFFFFF;
+    } else {
+        SakuraConfig.crosshairColor = 0xFFFF80B9;
+    }
+
+    return true;
+}
             }
         }
 if (selected.equals("HUD")) {
