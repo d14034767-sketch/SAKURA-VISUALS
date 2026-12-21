@@ -15,7 +15,7 @@ public class SakuraMenuScreen extends Screen {
 
     private static final String[] TABS = {
     "Главная", "Прицел", "Небо",
-    "Рука", "Предметы", "Хотбар", "HUD"
+    "Предметы", "Хотбар", "HUD"
 };
 
     public SakuraMenuScreen() {
