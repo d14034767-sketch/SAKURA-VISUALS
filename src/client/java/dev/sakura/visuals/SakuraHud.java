@@ -16,9 +16,7 @@ public class SakuraHud {
     public static void register() {
         HudElementRegistry.attachElementBefore(
             VanillaHudElements.CHAT,
-            Identifier.fromNamespaceAndPath(
-                "sakura_visuals", "hud"
-            ),
+            Identifier.fromNamespaceAndPath("sakura_visuals", "hud"),
             SakuraHud::render
         );
     }
@@ -35,18 +33,18 @@ public class SakuraHud {
 
         int width = client.getWindow().getGuiScaledWidth();
 
-        int panelW = 330;
-        int panelH = 30;
+        // Компактная панель
+        int panelW = 300;
+        int panelH = 26;
 
         int x = (width - panelW) / 2;
-        int y = 8;
+        int y = 6;
 
-        // Основная панель
-        rounded(g, x, y, panelW, panelH, 8, 0xE6101015);
+        rounded(g, x, y, panelW, panelH, 7, 0xE6101015);
 
         // Логотип сакуры
-        int flowerX = x + 13;
-        int flowerY = y + 13;
+        int flowerX = x + 11;
+        int flowerY = y + 11;
 
         g.fill(flowerX + 4, flowerY - 5,
             flowerX + 8, flowerY + 1, 0xFFFF80B9);
@@ -66,27 +64,27 @@ public class SakuraHud {
         g.drawString(
             client.font,
             "SAKURA",
-            x + 32,
-            y + 11,
+            x + 28,
+            y + 9,
             0xFFFFB5D8
         );
 
         // Разделители
-        g.fill(x + 112, y + 7,
-            x + 113, y + 23, 0xFF493044);
+        g.fill(x + 100, y + 6,
+            x + 101, y + 20, 0xFF493044);
 
-        g.fill(x + 190, y + 7,
-            x + 191, y + 23, 0xFF493044);
+        g.fill(x + 170, y + 6,
+            x + 171, y + 20, 0xFF493044);
 
-        g.fill(x + 260, y + 7,
-            x + 261, y + 23, 0xFF493044);
+        g.fill(x + 235, y + 6,
+            x + 236, y + 20, 0xFF493044);
 
         // FPS
         g.drawString(
             client.font,
             "FPS " + client.getFps(),
-            x + 122,
-            y + 11,
+            x + 108,
+            y + 9,
             0xFFFFFFFF
         );
 
@@ -105,8 +103,8 @@ public class SakuraHud {
         g.drawString(
             client.font,
             "PING " + ping,
-            x + 200,
-            y + 11,
+            x + 178,
+            y + 9,
             0xFFFFFFFF
         );
 
@@ -115,13 +113,11 @@ public class SakuraHud {
             DateTimeFormatter.ofPattern("HH:mm")
         );
 
-        int clockX = x + 270;
-
         g.drawString(
             client.font,
             time,
-            clockX,
-            y + 11,
+            x + 243,
+            y + 9,
             0xFFFFB5D8
         );
     }
@@ -137,17 +133,11 @@ public class SakuraHud {
                 r - Math.sqrt(r * r - (r - i) * (r - i))
             );
 
-            g.fill(
-                x + inset, y + i,
-                x + w - inset, y + i + 1,
-                color
-            );
+            g.fill(x + inset, y + i,
+                x + w - inset, y + i + 1, color);
 
-            g.fill(
-                x + inset, y + h - i - 1,
-                x + w - inset, y + h - i,
-                color
-            );
+            g.fill(x + inset, y + h - i - 1,
+                x + w - inset, y + h - i, color);
         }
 
         g.fill(x, y + r, x + w, y + h - r, color);
