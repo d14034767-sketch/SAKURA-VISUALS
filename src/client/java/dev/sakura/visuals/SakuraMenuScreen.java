@@ -161,15 +161,6 @@ public class SakuraMenuScreen extends Screen {
                 String.valueOf(SakuraConfig.crosshairThickness),
                 animation);
 
-        } else if (selected.equals("Рука")) {
-            drawSlider(g, x, y, w,
-                "MAIN HAND SIZE",
-                SakuraHandConfig.mainHandScale, animation);
-
-            drawSlider(g, x, y + 60, w,
-                "OFF HAND SIZE",
-                SakuraHandConfig.offHandScale, animation);
-
         } else if (selected.equals("Главная")) {
             drawCard(g, x, y, w,
                 "Sakura Visuals",
@@ -283,18 +274,6 @@ public class SakuraMenuScreen extends Screen {
         g.pose().popMatrix();
     }
 
-    private void updateHandSlider(
-        double mouseX, int x, int w, boolean main
-    ) {
-        float value = 0.5f + (float)Math.max(0,
-            Math.min(1, (mouseX - x) / w)) * 1.5f;
-
-        if (main) {
-            SakuraHandConfig.mainHandScale = value;
-        } else {
-            SakuraHandConfig.offHandScale = value;
-        }
-    }
 
     @Override
     public boolean mouseClicked(
@@ -303,8 +282,6 @@ public class SakuraMenuScreen extends Screen {
     ) {
         if (click.button() != 0) return false;
 
-        draggingMain = false;
-        draggingOff = false;
 
         double mouseX = click.x();
         double mouseY = click.y();
@@ -381,27 +358,7 @@ if (selected.equals("HUD")) {
         return true;
     }
 }
-        if (selected.equals("Рука")) {
-            int sliderX = left + 151;
-            int sliderW = 188;
-            int sliderY = top + 130;
-
-            if (mouseX >= sliderX && mouseX <= sliderX + sliderW) {
-                if (mouseY >= sliderY - 4
-                    && mouseY <= sliderY + 13) {
-                    draggingMain = true;
-                    updateHandSlider(mouseX, sliderX, sliderW, true);
-                    return true;
-                }
-
-                if (mouseY >= sliderY + 56
-                    && mouseY <= sliderY + 73) {
-                    draggingOff = true;
-                    updateHandSlider(mouseX, sliderX, sliderW, false);
-                    return true;
-                }
-            }
-        }
+        
 
         int closeX = left + panelW - 104;
         int closeY = top + panelH - 37;
@@ -415,30 +372,7 @@ if (selected.equals("HUD")) {
         return true;
     }
 
-    @Override
-public boolean mouseDragged(
-    net.minecraft.client.input.MouseButtonEvent click,
-    double dragX,
-    double dragY
-) {
-    if (click.button() != 0) return false;
-
-    int left = (width - 360) / 2;
-    int sliderX = left + 151;
-    int sliderW = 188;
-
-    if (draggingMain) {
-        updateHandSlider(click.x(), sliderX, sliderW, true);
-        return true;
-    }
-
-    if (draggingOff) {
-        updateHandSlider(click.x(), sliderX, sliderW, false);
-        return true;
-    }
-
-    return super.mouseDragged(click, dragX, dragY);
-}
+   
 
     @Override
     public boolean isPauseScreen() {
