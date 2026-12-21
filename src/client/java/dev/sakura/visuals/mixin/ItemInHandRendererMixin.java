@@ -39,7 +39,7 @@ public abstract class ItemInHandRendererMixin {
         int packedLight,
         CallbackInfo ci
     ) {
-        if (!SakuraHandConfig.enabled) return;
+        System.out.println("SAKURA HAND MIXIN WORKS!");
 
         float scale = hand == InteractionHand.MAIN_HAND
             ? SakuraHands.smoothMainScale
