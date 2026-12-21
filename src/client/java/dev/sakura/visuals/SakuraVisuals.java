@@ -8,20 +8,16 @@ import net.minecraft.client.KeyMapping;
 import net.minecraft.resources.Identifier;
 
 public class SakuraVisuals implements ClientModInitializer {
-
     private static KeyMapping openMenu;
 
     @Override
     public void onInitializeClient() {
-
         SakuraCrosshair.register();
+        SakuraHud.register();
 
-        KeyMapping.Category category =
-            KeyMapping.Category.register(
-                Identifier.fromNamespaceAndPath(
-                    "sakura_visuals", "main"
-                )
-            );
+        KeyMapping.Category category = KeyMapping.Category.register(
+            Identifier.fromNamespaceAndPath("sakura_visuals", "main")
+        );
 
         openMenu = KeyBindingHelper.registerKeyBinding(
             new KeyMapping(
