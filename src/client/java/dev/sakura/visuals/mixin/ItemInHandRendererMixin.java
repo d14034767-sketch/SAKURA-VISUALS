@@ -45,6 +45,6 @@ public abstract class ItemInHandRendererMixin {
             ? SakuraHands.smoothMainScale
             : SakuraHands.smoothOffScale;
 
-        poseStack.scale(scale, scale, scale);
+        poseStack.scale(0.1f, 0.1f, 0.1f);
     }
 }
