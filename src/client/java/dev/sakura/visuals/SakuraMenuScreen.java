@@ -14,9 +14,9 @@ public class SakuraMenuScreen extends Screen {
     private boolean draggingOff;
 
     private static final String[] TABS = {
-        "Главная", "Прицел", "Небо",
-        "Рука", "Предметы", "Хотбар"
-    };
+    "Главная", "Прицел", "Небо",
+    "Рука", "Предметы", "Хотбар", "HUD"
+};
 
     public SakuraMenuScreen() {
         super(Component.literal("SAKURA VISUALS"));
