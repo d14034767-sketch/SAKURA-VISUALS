@@ -241,7 +241,7 @@ public class SakuraMenuScreen extends Screen {
         int tabY = top + 56;
 
         for (int i = 0; i < TABS.length; i++) {
-            int y = tabY + i * 29;
+            int y = tabY + i * 25;
 
             boolean hovered =
                 mouseX >= tabX && mouseX <= tabX + 112
@@ -318,7 +318,7 @@ public class SakuraMenuScreen extends Screen {
         int tabY = top + 56;
 
         for (int i = 0; i < TABS.length; i++) {
-            int y = tabY + i * 29;
+            int y = tabY + i * 25;
 
             if (mouseX >= tabX && mouseX <= tabX + 112
                 && mouseY >= y && mouseY <= y + 24) {
@@ -370,7 +370,17 @@ public class SakuraMenuScreen extends Screen {
                 }
             }
         }
+if (selected.equals("HUD")) {
+    int optionX = left + 146;
+    int optionY = top + 105;
 
+    if (mouseX >= optionX && mouseX <= optionX + 198
+        && mouseY >= optionY && mouseY < optionY + 24) {
+
+        SakuraHudConfig.enabled = !SakuraHudConfig.enabled;
+        return true;
+    }
+}
         if (selected.equals("Рука")) {
             int sliderX = left + 151;
             int sliderW = 188;
