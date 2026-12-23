@@ -3,7 +3,7 @@
   "package": "dev.sakura.visuals.mixin",
   "compatibilityLevel": "JAVA_21",
   "client": [
-    "ItemInHandRendererMixin"
+    "SakuraAuraMixin"
   ],
   "injectors": {
     "defaultRequire": 1
