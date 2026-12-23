@@ -2,15 +2,13 @@ package dev.sakura.visuals;
 
 public class SakuraAura {
 
-    // Состояние ауры
     public static boolean enabled = false;
 
-    // Готовые цвета
+    // Цветовые пресеты
     public static final int COLOR_TURQUOISE = 0x00FFB4;
     public static final int COLOR_WHITE = 0xFFFFFF;
     public static final int COLOR_PURPLE = 0xA020F0;
 
-    // Выбранный цвет
     public static int selectedColor = COLOR_TURQUOISE;
 
     // RGB
@@ -18,17 +16,16 @@ public class SakuraAura {
     public static int green = 255;
     public static int blue = 180;
 
-    // Размер обводки
+    // Параметры эффекта
     public static float size = 1.0f;
-
-    // Тень
     public static boolean shadow = true;
 
-    // Основная рука
+    // Руки
     public static boolean mainHand = true;
-
-    // Вторая рука
     public static boolean offHand = true;
+
+    // Прозрачность
+    public static float alpha = 1.0f;
 
     public static void setColor(int color) {
         selectedColor = color;
@@ -36,5 +33,26 @@ public class SakuraAura {
         red = (color >> 16) & 0xFF;
         green = (color >> 8) & 0xFF;
         blue = color & 0xFF;
+    }
+
+    public static int getColor() {
+        return (red << 16) | (green << 8) | blue;
+    }
+
+    public static int getRGBA() {
+        int a = Math.max(0, Math.min(255, (int) (alpha * 255)));
+
+        return (a << 24)
+            | (red << 16)
+            | (green << 8)
+            | blue;
+    }
+
+    public static void setRGB(int r, int g, int b) {
+        red = Math.max(0, Math.min(255, r));
+        green = Math.max(0, Math.min(255, g));
+        blue = Math.max(0, Math.min(255, b));
+
+        selectedColor = getColor();
     }
 }
