@@ -2,8 +2,8 @@
 package dev.sakura.visuals.mixin;
 
 import dev.sakura.visuals.SakuraAura;
+import dev.sakura.visuals.SakuraAuraGlow;
 import net.minecraft.client.renderer.ItemInHandRenderer;
-import net.minecraft.client.renderer.item.ItemStackRenderState;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.HumanoidArm;
@@ -15,7 +15,6 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.ModifyArg;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(ItemInHandRenderer.class)
@@ -48,22 +47,10 @@ public class SakuraAuraMixin {
         sakura$active = isMainHand
             ? SakuraAura.mainHand
             : SakuraAura.offHand;
-    }
 
-    @ModifyArg(
-        method = "renderItem",
-        at = @At(
-            value = "INVOKE",
-            target = "Lnet/minecraft/client/renderer/item/ItemStackRenderState;submit(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;III)V"
-        ),
-        index = 4
-    )
-    private int sakura$outline(int original) {
-        if (!sakura$active) {
-            return original;
+        if (sakura$active) {
+            SakuraAuraGlow.submit(poseStack, collector);
         }
-
-        return SakuraAura.getColor();
     }
 
     @Inject(method = "renderItem", at = @At("RETURN"))
