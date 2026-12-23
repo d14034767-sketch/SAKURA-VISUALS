@@ -15,11 +15,9 @@ public class SakuraAura {
     public static int green = 255;
     public static int blue = 180;
 
-    // Параметры контура
     public static float size = 1.0f;
     public static float outlineWidth = 1.5f;
 
-    // Параметры свечения
     public static boolean glow = true;
     public static float glowStrength = 0.7f;
 
