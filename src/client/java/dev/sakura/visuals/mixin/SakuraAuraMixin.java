@@ -1,13 +1,29 @@
 package dev.sakura.visuals.mixin;
 
 import dev.sakura.visuals.SakuraAura;
-import org.spongepowered.asm.mixin.Mixin;
 import net.minecraft.client.renderer.ItemInHandRenderer;
+import net.minecraft.world.item.ItemDisplayContext;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.entity.LivingEntity;
+import com.mojang.blaze3d.vertex.PoseStack;
+import net.minecraft.client.renderer.SubmitNodeCollector;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Unique;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(ItemInHandRenderer.class)
 public class SakuraAuraMixin {
 
-    private static boolean isAuraEnabled() {
-        return SakuraAura.enabled;
+    @Unique
+    private static boolean sakura$isAuraActive(ItemDisplayContext context) {
+        if (!SakuraAura.enabled) {
+            return false;
+        }
+
+        return context == ItemDisplayContext.FIRST_PERSON_RIGHT_HAND
+            || context == ItemDisplayContext.FIRST_PERSON_LEFT_HAND;
     }
+
 }
