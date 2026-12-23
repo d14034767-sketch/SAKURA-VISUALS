@@ -5,11 +5,17 @@
   "name": "SAKURA VISUALS",
   "description": "Sakura-themed client visual prototype.",
   "environment": "client",
+
+  "mixins": [
+    "sakura_visuals.mixins.json"
+  ],
+
   "entrypoints": {
     "client": [
       "dev.sakura.visuals.SakuraVisuals"
     ]
   },
+
   "depends": {
     "fabricloader": ">=0.18.1",
     "minecraft": "1.21.11",
