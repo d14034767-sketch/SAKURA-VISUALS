@@ -26,4 +26,21 @@ public class SakuraAuraMixin {
             || context == ItemDisplayContext.FIRST_PERSON_LEFT_HAND;
     }
 
+    @Inject(
+        method = "renderItem",
+        at = @At("HEAD")
+    )
+    private void sakura$beforeRender(
+        LivingEntity entity,
+        ItemStack stack,
+        ItemDisplayContext context,
+        PoseStack poseStack,
+        SubmitNodeCollector collector,
+        int light,
+        CallbackInfo ci
+    ) {
+        if (!sakura$isAuraActive(context) || stack.isEmpty()) {
+            return;
+        }
+    }
 }
