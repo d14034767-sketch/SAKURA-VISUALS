@@ -1,35 +1,37 @@
+
 package dev.sakura.visuals;
 
 public class SakuraAura {
 
     public static boolean enabled = false;
 
-    // Цветовые пресеты
     public static final int COLOR_TURQUOISE = 0x00FFB4;
     public static final int COLOR_WHITE = 0xFFFFFF;
     public static final int COLOR_PURPLE = 0xA020F0;
 
     public static int selectedColor = COLOR_TURQUOISE;
 
-    // RGB
     public static int red = 0;
     public static int green = 255;
     public static int blue = 180;
 
-    // Параметры эффекта
+    // Параметры контура
     public static float size = 1.0f;
+    public static float outlineWidth = 1.5f;
+
+    // Параметры свечения
+    public static boolean glow = true;
+    public static float glowStrength = 0.7f;
+
     public static boolean shadow = true;
 
-    // Руки
     public static boolean mainHand = true;
     public static boolean offHand = true;
 
-    // Прозрачность
     public static float alpha = 1.0f;
 
     public static void setColor(int color) {
         selectedColor = color;
-
         red = (color >> 16) & 0xFF;
         green = (color >> 8) & 0xFF;
         blue = color & 0xFF;
@@ -52,7 +54,6 @@ public class SakuraAura {
         red = Math.max(0, Math.min(255, r));
         green = Math.max(0, Math.min(255, g));
         blue = Math.max(0, Math.min(255, b));
-
         selectedColor = getColor();
     }
 }
