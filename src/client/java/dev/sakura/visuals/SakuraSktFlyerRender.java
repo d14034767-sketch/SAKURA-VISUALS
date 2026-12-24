@@ -37,7 +37,7 @@ public class SakuraSkyFlyerRenderer {
             );
 
         VertexConsumer buffer = buffers.getBuffer(
-            RenderType.entityTranslucent(SakuraSkyFlyers.TEXTURE)
+            RenderTypes.entityTranslucent(SakuraSkyFlyers.TEXTURE)
         );
 
         long time = System.currentTimeMillis();
