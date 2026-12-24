@@ -388,6 +388,17 @@ drawOption(g, x, y + 108, w, "Цвет",
 }
             }
         }
+if (selected.equals("Небо")) {
+    int optionX = left + 146;
+    int optionY = top + 105;
+
+    if (mouseX >= optionX && mouseX <= optionX + 198
+        && mouseY >= optionY && mouseY < optionY + 24) {
+
+        SakuraSky.nextMode();
+        return true;
+    }
+}
 if (selected.equals("HUD")) {
     int optionX = left + 146;
     int optionY = top + 105;
