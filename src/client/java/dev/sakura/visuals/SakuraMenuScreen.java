@@ -172,6 +172,15 @@ private String getCrosshairColorName() {
                 animation);
 drawOption(g, x, y + 108, w, "Цвет",
     getCrosshairColorName(), animation);
+} else if (selected.equals("Небо")) {
+    drawOption(g, x, y, w,
+        "Режим неба",
+        SakuraSky.getModeName(),
+        animation);
+
+    drawCard(g, x, y + 51, w,
+        "Sakura Sky",
+        "Atmospheric sky styles", animation);
         } else if (selected.equals("Главная")) {
             drawCard(g, x, y, w,
                 "Sakura Visuals",
