@@ -1,11 +1,13 @@
+
 {
   "required": true,
   "package": "dev.sakura.visuals.mixin",
   "compatibilityLevel": "JAVA_21",
   "client": [
-  "SakuraAuraMixin",
-  "SakuraSkyMixin"
-],
+    "SakuraAuraMixin",
+    "SakuraSkyMixin",
+    "SakuraSkyFlyerMixin"
+  ],
   "injectors": {
     "defaultRequire": 1
   }
