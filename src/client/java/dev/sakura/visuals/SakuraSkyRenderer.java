@@ -1,70 +1,46 @@
 
 
+
 package dev.sakura.visuals;
 
 public class SakuraSkyRenderer {
 
-    public static final int STAR_COUNT = 100;
-
-    // Sakura Sky colors
+    // Sakura Night colors
 
     public static int getTopColor() {
-        return switch (SakuraSky.getMode()) {
-            case SakuraSky.NIGHT -> 0xFF17132F;
-            default -> 0xFF000000;
-        };
+        return SakuraSky.NIGHT.equals(SakuraSky.getMode())
+            ? 0xFF17132F
+            : 0xFF000000;
     }
 
     public static int getBottomColor() {
-        return switch (SakuraSky.getMode()) {
-            case SakuraSky.NIGHT -> 0xFF34305F;
-            default -> 0xFF000000;
-        };
+        return SakuraSky.NIGHT.equals(SakuraSky.getMode())
+            ? 0xFF34305F
+            : 0xFF000000;
     }
 
-    // Star positions
-
-    public static float getStarX(int index) {
-        return random(index * 31 + 7);
-    }
-
-    public static float getStarY(int index) {
-        return random(index * 47 + 13);
-    }
-
-    public static float getStarSize(int index) {
-        return 0.7f + random(index * 19 + 3) * 1.3f;
-    }
-
-    // Star twinkle
-
-    public static float getStarAlpha(int index) {
-        double time = System.currentTimeMillis() / 700.0;
-        return (float) (
-            0.35 + Math.sin(time + index * 1.7) * 0.35
-        );
-    }
-
-    private static float random(int seed) {
-        double value = Math.sin(seed * 127.1) * 43758.5453;
-        return (float) (value - Math.floor(value));
-    }
-
-    // Flying decorations
+    // Положение пипидастров высоко в небе
 
     public static float getFlyerX(int index) {
+        double time = System.currentTimeMillis() / 3500.0;
         return (float) (
-            Math.sin(
-                System.currentTimeMillis() / 2500.0 + index * 2.1
-            ) * 12.0
+            Math.sin(time + index * 1.8) * 20.0
         );
     }
 
     public static float getFlyerY(int index) {
+        double time = System.currentTimeMillis() / 2800.0;
         return (float) (
-            Math.cos(
-                System.currentTimeMillis() / 1800.0 + index * 1.7
-            ) * 5.0
+            Math.cos(time + index * 1.4) * 4.0 - 18.0
+        );
+    }
+
+    // Плавное свечение
+
+    public static float getFlyerGlow(int index) {
+        double time = System.currentTimeMillis() / 900.0;
+        return (float) (
+            0.65 + Math.sin(time + index * 1.5) * 0.25
         );
     }
 
