@@ -1,4 +1,5 @@
 
+
 package dev.sakura.visuals;
 
 public class SakuraSky {
@@ -15,25 +16,14 @@ public class SakuraSky {
     }
 
     public static void nextMode() {
-        switch (SakuraConfig.skyMode) {
-            case NORMAL ->
-                SakuraConfig.skyMode = MORNING;
-
-            case MORNING ->
-                SakuraConfig.skyMode = EVENING;
-
-            case EVENING ->
-                SakuraConfig.skyMode = NIGHT;
-
-            default ->
-                SakuraConfig.skyMode = NORMAL;
-        }
+        SakuraConfig.skyMode =
+            NIGHT.equals(SakuraConfig.skyMode)
+                ? NORMAL
+                : NIGHT;
     }
 
     public static String getModeName() {
         return switch (SakuraConfig.skyMode) {
-            case MORNING -> "УТРЕННЕЕ";
-            case EVENING -> "ВЕЧЕРНЕЕ";
             case NIGHT -> "НОЧНОЕ";
             default -> "ОБЫЧНОЕ";
         };
