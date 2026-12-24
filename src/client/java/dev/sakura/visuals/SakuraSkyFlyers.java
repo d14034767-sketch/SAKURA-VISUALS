@@ -1,11 +1,19 @@
 
+
 package dev.sakura.visuals;
+
+import net.minecraft.resources.Identifier;
 
 public class SakuraSkyFlyers {
 
     public static final int FLYER_COUNT = 8;
 
-    // Положение пипидастров по горизонтали
+    public static final Identifier TEXTURE =
+        Identifier.fromNamespaceAndPath(
+            "sakura_visuals",
+            "textures/sky/flyer.png"
+        );
+
     public static float getX(int index) {
         double time = System.currentTimeMillis() / 2200.0;
         return (float) (
@@ -13,7 +21,6 @@ public class SakuraSkyFlyers {
         );
     }
 
-    // Положение по вертикали
     public static float getY(int index) {
         double time = System.currentTimeMillis() / 1700.0;
         return (float) (
@@ -21,12 +28,10 @@ public class SakuraSkyFlyers {
         );
     }
 
-    // Размер каждого пипидастра
     public static float getSize(int index) {
         return 0.8f + (index % 3) * 0.25f;
     }
 
-    // Плавное мерцание
     public static float getGlow(int index) {
         double time = System.currentTimeMillis() / 600.0;
         return (float) (
@@ -34,7 +39,6 @@ public class SakuraSkyFlyers {
         );
     }
 
-    // Цвета Sakura
     public static int getColor(int index) {
         return switch (index % 3) {
             case 0 -> 0xFFFF80B9;
@@ -46,3 +50,4 @@ public class SakuraSkyFlyers {
     private SakuraSkyFlyers() {
     }
 }
+
