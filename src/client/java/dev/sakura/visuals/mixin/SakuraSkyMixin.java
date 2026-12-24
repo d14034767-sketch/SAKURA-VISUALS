@@ -1,4 +1,5 @@
 
+
 package dev.sakura.visuals.mixin;
 
 import dev.sakura.visuals.SakuraSky;
@@ -14,7 +15,7 @@ import org.spongepowered.asm.mixin.injection.ModifyVariable;
 public class SakuraSkyMixin {
 
     @ModifyVariable(
-        method = "renderSkyDisc",
+        method = "renderSkyDisc(I)V",
         at = @At("HEAD"),
         argsOnly = true
     )
