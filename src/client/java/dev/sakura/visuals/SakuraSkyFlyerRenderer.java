@@ -1,3 +1,4 @@
+
 package dev.sakura.visuals;
 
 import com.mojang.blaze3d.vertex.PoseStack;
@@ -9,6 +10,8 @@ import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 
 public class SakuraSkyFlyerRenderer {
+
+    private static final int TRAIL_SEGMENTS = 14;
 
     public static boolean isReady() {
         return SakuraSky.enabled
@@ -37,32 +40,68 @@ public class SakuraSkyFlyerRenderer {
         VertexConsumer buffer = buffers.getBuffer(renderType);
 
         for (int i = 0; i < getFlyerCount(); i++) {
-            float x = SakuraSkyFlyers.getX(i);
-            float y = 13.0f + SakuraSkyFlyers.getY(i);
-            float size = SakuraSkyFlyers.getSize(i);
 
-            int color = SakuraSkyFlyers.getColor(i);
-            int alpha = (int) (255 * SakuraSkyFlyers.getGlow(i));
+            // Изогнутый хвост
+            for (int s = TRAIL_SEGMENTS; s >= 1; s--) {
+                float x = SakuraSkyFlyers.getTrailX(i, s);
+                float y = 13.0f + SakuraSkyFlyers.getTrailY(i, s);
 
-            float r = ((color >> 16) & 255) / 255f;
-            float g = ((color >> 8) & 255) / 255f;
-            float b = (color & 255) / 255f;
-            float a = alpha / 255f;
+                float progress = 1.0f - s / (float) TRAIL_SEGMENTS;
+                float alpha = progress * 0.65f;
+                float size = 0.025f + progress * 0.035f;
 
-            pose.pushPose();
-            pose.translate(x, y, -64.0);
+                drawQuad(
+                    buffer,
+                    pose,
+                    x,
+                    y,
+                    size,
+                    1.0f,
+                    1.0f,
+                    1.0f,
+                    alpha
+                );
+            }
 
-            var matrix = pose.last();
-
-            vertex(buffer, matrix, -size, -size, r, g, b, a, 0, 1);
-            vertex(buffer, matrix, -size, size, r, g, b, a, 0, 0);
-            vertex(buffer, matrix, size, size, r, g, b, a, 1, 0);
-            vertex(buffer, matrix, size, -size, r, g, b, a, 1, 1);
-
-            pose.popPose();
+            // Яркая летящая точка
+            drawQuad(
+                buffer,
+                pose,
+                SakuraSkyFlyers.getX(i),
+                13.0f + SakuraSkyFlyers.getY(i),
+                SakuraSkyFlyers.getSize(i),
+                1.0f,
+                1.0f,
+                1.0f,
+                1.0f
+            );
         }
 
         buffers.endBatch(renderType);
+    }
+
+    private static void drawQuad(
+        VertexConsumer buffer,
+        PoseStack pose,
+        float x,
+        float y,
+        float size,
+        float r,
+        float g,
+        float b,
+        float a
+    ) {
+        pose.pushPose();
+        pose.translate(x, y, -64.0f);
+
+        var matrix = pose.last();
+
+        vertex(buffer, matrix, -size, -size, r, g, b, a, 0, 1);
+        vertex(buffer, matrix, -size, size, r, g, b, a, 0, 0);
+        vertex(buffer, matrix, size, size, r, g, b, a, 1, 0);
+        vertex(buffer, matrix, size, -size, r, g, b, a, 1, 1);
+
+        pose.popPose();
     }
 
     private static void vertex(
