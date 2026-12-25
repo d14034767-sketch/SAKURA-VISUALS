@@ -1,12 +1,13 @@
+
 package dev.sakura.visuals;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.Camera;
-import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.MultiBufferSource;
-import com.mojang.blaze3d.vertex.Tesselator;
+import net.minecraft.client.renderer.LightTexture;
+import net.minecraft.client.renderer.rendertype.RenderTypes;
 
 public class SakuraSkyFlyerRenderer {
 
@@ -29,53 +30,60 @@ public class SakuraSkyFlyerRenderer {
         pose.mulPose(camera.rotation());
 
         MultiBufferSource.BufferSource buffers =
-            MultiBufferSource.immediate(
-                Tesselator.getInstance().getBuilder()
-            );
+            mc.renderBuffers().bufferSource();
 
-        VertexConsumer buffer = buffers.getBuffer(
-            RenderTypes.entityTranslucent(SakuraSkyFlyers.TEXTURE)
-        );
+        var renderType =
+            RenderTypes.entityTranslucent(SakuraSkyFlyers.TEXTURE);
 
-        long time = System.currentTimeMillis();
+        VertexConsumer buffer = buffers.getBuffer(renderType);
 
         for (int i = 0; i < getFlyerCount(); i++) {
             float x = SakuraSkyFlyers.getX(i);
             float y = 13.0f + SakuraSkyFlyers.getY(i);
             float size = SakuraSkyFlyers.getSize(i);
 
-            pose.pushPose();
-            pose.translate(x, y, -64.0);
-
             int color = SakuraSkyFlyers.getColor(i);
-            int alpha = (int)(255 * SakuraSkyFlyers.getGlow(i));
+            int alpha = (int) (255 * SakuraSkyFlyers.getGlow(i));
 
             float r = ((color >> 16) & 255) / 255f;
             float g = ((color >> 8) & 255) / 255f;
             float b = (color & 255) / 255f;
+            float a = alpha / 255f;
+
+            pose.pushPose();
+            pose.translate(x, y, -64.0);
 
             var matrix = pose.last();
 
-            buffer.addVertex(matrix, -size, -size, 0)
-                .setColor(r, g, b, alpha / 255f)
-                .setUv(0, 1);
-
-            buffer.addVertex(matrix, -size, size, 0)
-                .setColor(r, g, b, alpha / 255f)
-                .setUv(0, 0);
-
-            buffer.addVertex(matrix, size, size, 0)
-                .setColor(r, g, b, alpha / 255f)
-                .setUv(1, 0);
-
-            buffer.addVertex(matrix, size, -size, 0)
-                .setColor(r, g, b, alpha / 255f)
-                .setUv(1, 1);
+            vertex(buffer, matrix, -size, -size, r, g, b, a, 0, 1);
+            vertex(buffer, matrix, -size, size, r, g, b, a, 0, 0);
+            vertex(buffer, matrix, size, size, r, g, b, a, 1, 0);
+            vertex(buffer, matrix, size, -size, r, g, b, a, 1, 1);
 
             pose.popPose();
         }
 
-        buffers.endBatch();
+        buffers.endBatch(renderType);
+    }
+
+    private static void vertex(
+        VertexConsumer buffer,
+        PoseStack.Pose matrix,
+        float x,
+        float y,
+        float r,
+        float g,
+        float b,
+        float a,
+        float u,
+        float v
+    ) {
+        buffer.addVertex(matrix, x, y, 0)
+            .setColor(r, g, b, a)
+            .setUv(u, v)
+            .setOverlay(0)
+            .setLight(LightTexture.FULL_BRIGHT)
+            .setNormal(matrix, 0, 0, 1);
     }
 
     private SakuraSkyFlyerRenderer() {
