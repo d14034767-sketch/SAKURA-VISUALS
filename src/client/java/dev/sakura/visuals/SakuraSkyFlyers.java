@@ -6,7 +6,7 @@ import net.minecraft.resources.Identifier;
 
 public class SakuraSkyFlyers {
 
-    public static final int FLYER_COUNT = 8;
+    public static final int FLYER_COUNT = 12;
 
     public static final Identifier TEXTURE =
         Identifier.fromNamespaceAndPath(
