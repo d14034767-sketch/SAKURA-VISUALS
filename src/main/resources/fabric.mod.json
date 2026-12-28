@@ -6,9 +6,7 @@
   "description": "Sakura-themed client visual prototype.",
   "environment": "client",
 
-  "mixins": [
-    "sakura_visuals.mixins.json"
-  ],
+  "mixins": ["sakura_visuals.client.mixins.json"],
 
   "entrypoints": {
     "client": [
