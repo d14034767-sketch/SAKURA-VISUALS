@@ -1,3 +1,4 @@
+
 package dev.sakura.visuals;
 
 import java.time.LocalTime;
@@ -33,18 +34,23 @@ public class SakuraHud {
 
         int width = client.getWindow().getGuiScaledWidth();
 
-        // Компактная панель
         int panelW = 300;
         int panelH = 26;
 
-        int x = (width - panelW) / 2;
+        float scale = 0.5f;
+
+        int x = (int) ((width - panelW * scale) / 2);
         int y = 6;
 
-        rounded(g, x, y, panelW, panelH, 7, 0xE6101015);
+        g.pose().pushMatrix();
+        g.pose().translate(x, y);
+        g.pose().scale(scale, scale);
+
+        rounded(g, 0, 0, panelW, panelH, 7, 0xE6101015);
 
         // Логотип сакуры
-        int flowerX = x + 11;
-        int flowerY = y + 11;
+        int flowerX = 11;
+        int flowerY = 11;
 
         g.fill(flowerX + 4, flowerY - 5,
             flowerX + 8, flowerY + 1, 0xFFFF80B9);
@@ -64,27 +70,20 @@ public class SakuraHud {
         g.drawString(
             client.font,
             "SAKURA",
-            x + 28,
-            y + 9,
+            28, 9,
             0xFFFFB5D8
         );
 
         // Разделители
-        g.fill(x + 100, y + 6,
-            x + 101, y + 20, 0xFF493044);
-
-        g.fill(x + 170, y + 6,
-            x + 171, y + 20, 0xFF493044);
-
-        g.fill(x + 235, y + 6,
-            x + 236, y + 20, 0xFF493044);
+        g.fill(100, 6, 101, 20, 0xFF493044);
+        g.fill(170, 6, 171, 20, 0xFF493044);
+        g.fill(235, 6, 236, 20, 0xFF493044);
 
         // FPS
         g.drawString(
             client.font,
             "FPS " + client.getFps(),
-            x + 108,
-            y + 9,
+            108, 9,
             0xFFFFFFFF
         );
 
@@ -103,8 +102,7 @@ public class SakuraHud {
         g.drawString(
             client.font,
             "PING " + ping,
-            x + 178,
-            y + 9,
+            178, 9,
             0xFFFFFFFF
         );
 
@@ -116,10 +114,11 @@ public class SakuraHud {
         g.drawString(
             client.font,
             time,
-            x + 243,
-            y + 9,
+            243, 9,
             0xFFFFB5D8
         );
+
+        g.pose().popMatrix();
     }
 
     private static void rounded(
@@ -145,3 +144,4 @@ public class SakuraHud {
 
     private SakuraHud() {}
 }
+
