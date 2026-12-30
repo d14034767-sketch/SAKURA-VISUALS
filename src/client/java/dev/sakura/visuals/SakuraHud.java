@@ -37,7 +37,7 @@ public class SakuraHud {
         int panelW = 300;
         int panelH = 26;
 
-        float scale = 0.5f;
+        float scale = 0.75f;
 
         int x = (int) ((width - panelW * scale) / 2);
         int y = 6;
